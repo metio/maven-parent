@@ -97,8 +97,8 @@
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
   <!-- https://maven.apache.org/pom.html#scm -->
   <scm>
-    <connection>scm:git:git://github.com/metio/maven-parent.git</connection>
-    <developerConnection>scm:git:git@github.com/metio/maven-parent.git</developerConnection>
+    <connection>scm:git:https://github.com/metio/maven-parent.git</connection>
+    <developerConnection>scm:git:git@github.com:metio/maven-parent.git</developerConnection>
     <tag>HEAD</tag>
     <url>https://github.com/metio/maven-parent</url>
   </scm>
@@ -135,7 +135,7 @@
     <!-- global settings -->
     <global.encoding>UTF-8</global.encoding>
     <global.jdkVersion>17</global.jdkVersion>
-    <global.minMavenVersion>3.8.0</global.minMavenVersion>
+    <global.minMavenVersion>3.9.2</global.minMavenVersion>
 
     <!-- project settings -->
     <project.build.sourceEncoding>${global.encoding}</project.build.sourceEncoding>
@@ -290,11 +290,19 @@
                 </ignoreVersion>
                 <ignoreVersion>
                   <type>regex</type>
-                  <version>(?i).*-rc.*</version>
+                  <version>(?i).*[-.]rc.*</version>
                 </ignoreVersion>
                 <ignoreVersion>
                   <type>regex</type>
                   <version>(?i).*-milestone.*</version>
+                </ignoreVersion>
+                <ignoreVersion>
+                  <type>regex</type>
+                  <version>(?i).*[-.]m\d+</version>
+                </ignoreVersion>
+                <ignoreVersion>
+                  <type>regex</type>
+                  <version>(?i).*[-.]cr\d+</version>
                 </ignoreVersion>
               </ignoreVersions>
               <rules>
