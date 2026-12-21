@@ -30,11 +30,21 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: breto run ci-lint
+  pom-checks:
+    # Checks of the POM that Maven does not make, run with the JDK and Maven of
+    # the runner image.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: test/pom-checks.sh
   verify:
     # Single required check covering every job above: mark only this one
     # required in branch protection and new jobs are covered automatically.
     name: Verify
-    needs: [maven, lint]
+    needs: [maven, lint, pom-checks]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
