@@ -106,6 +106,15 @@ for (String release : List.of("6.1.0", "6.0.0.Final", "2.25.3", "1.0.0.RELEASE",
     }
 }
 
+// pmd:check fails the build on violations of every PMD priority.
+Element pmdPlugin = children(child(child(build, "pluginManagement"), "plugins"), "plugin").stream().filter(p -> "maven-pmd-plugin".equals(text(p, "artifactId"))).findFirst().orElseThrow();
+List<Element> pmdConfigurations = new ArrayList<>(children(pmdPlugin, "configuration"));
+for (Element execution : children(child(pmdPlugin, "executions"), "execution")) pmdConfigurations.addAll(children(execution, "configuration"));
+for (Element configuration : pmdConfigurations) {
+    String priority = text(configuration, "failurePriority");
+    if (!"5".equals(priority)) failures.add("maven-pmd-plugin failurePriority is " + priority + ", so violations above it pass pmd:check; 5 fails on every PMD priority");
+}
+
 failures.forEach(f -> System.err.println("FAIL: " + f));
 System.out.println(failures.isEmpty() ? "pom checks passed" : failures.size() + " pom check(s) failed");
 /exit failures.isEmpty() ? 0 : 1
