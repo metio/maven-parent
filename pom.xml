@@ -189,7 +189,7 @@
     <pit.threads>8</pit.threads>
     <pit.skip>false</pit.skip>
     <pmd.minimumTokens>50</pmd.minimumTokens>
-    <pmd.failurePriority>0</pmd.failurePriority>
+    <pmd.failurePriority>5</pmd.failurePriority>
     <pmd.skip>false</pmd.skip>
     <failBuildOnDuplicates>true</failBuildOnDuplicates>
     <failBuildOnDependencyVersionProblem>true</failBuildOnDependencyVersionProblem>
