@@ -14,6 +14,10 @@ jobs:
     # so its checks read "Maven / build", "Maven / javadoc". This POM has no
     # Java sources of its own, so the javadoc gate has nothing to render.
     name: Maven
+    # The full build runs once per change, in the merge group: on a pull
+    # request this job is skipped, which Verify counts as passed, because the
+    # change already passed the full local gate before it was pushed.
+    if: github.event_name == 'merge_group'
     uses: metio/ci/.github/workflows/maven.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
     with:
       javadoc: false
